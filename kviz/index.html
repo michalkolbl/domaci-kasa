@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentgen domácího rozpočtu – zdarma za 2 minuty · Domácí kasa</title>
+<meta name="description" content="7 krátkých otázek a uvidíte, kam vám měsíčně tečou peníze – a jak jste na tom s jídlem proti průměru ČR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+/* Kvíz zdarma = vstup do balíčku. Odpovědi se ukládají jen v prohlížeči (localStorage)
+   pod stejným klíčem jako aplikace (domacikasa30v2) → po koupi je aplikace předvyplněná. */
+:root{--bg:#EEF6F3;--card:#fff;--ink:#13302C;--mut:#5A706C;--brand:#1F4E4A;--brand2:#2A6B64;--acc:#2E8B7A;--amb:#E3A857;--amb2:#9A5F12;--line:#D5E6E1;--soft:#E4F1EE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--brand);margin:4px 0 14px}
+.top svg{width:28px;height:auto}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 3px 14px rgba(19,48,44,.07);margin-bottom:14px}
+.kick{color:var(--acc);font-weight:800;font-size:14px}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.08;margin:6px 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+p{margin:0 0 14px}.lead{font-size:18px}.mut{color:var(--mut);font-size:15px}
+.hero{background:linear-gradient(160deg,var(--brand2),var(--brand));color:#fff;border-radius:26px;padding:26px 22px;margin-bottom:14px}
+.hero .kick{color:#F6CD8C}.hero p{opacity:.92}
+.hero ul{margin:0 0 18px;padding-left:20px}.hero li{margin-bottom:4px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:15px;min-height:54px;padding:12px 18px;cursor:pointer;width:100%;display:block;text-align:center;text-decoration:none}
+.hl{background:var(--amb);color:#2B1A03;box-shadow:0 4px 0 #B8761F}.hl:active{transform:translateY(2px);box-shadow:0 2px 0 #B8761F}
+.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #1F6457}.go:active{transform:translateY(2px);box-shadow:0 2px 0 #1F6457}
+.zpet{background:none;color:var(--mut);min-height:44px;margin-top:6px;font-weight:700}
+.pole{margin-bottom:16px}.pole label{display:block;font-weight:800;margin-bottom:6px}
+.vstup{display:flex;align-items:center;background:var(--soft);border-radius:14px;padding:0 14px;border:2px solid transparent}
+.vstup:focus-within{border-color:var(--acc)}
+.vstup input{flex:1;font:inherit;font-size:22px;font-weight:800;border:0;background:none;padding:12px 0;color:var(--ink);outline:none;width:100%}
+.vstup span{color:var(--mut);font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{width:auto;min-height:42px;padding:8px 14px;border-radius:30px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.st{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:800}
+.stc{display:flex;align-items:center;gap:14px}.stc b{font-size:22px;min-width:24px;text-align:center}
+.stc button{width:46px;min-height:46px;border-radius:50%;background:var(--soft);color:var(--brand);font-size:24px;padding:0}
+.cmp{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:4px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:12px;font-size:16px}
+.bar b{white-space:nowrap}.bar i{grid-column:1/-1;height:12px;border-radius:8px;background:var(--acc);display:block}
+.bar i.a{background:var(--amb)}.bar i.g{background:#9DB5B0}
+.num{font-size:clamp(38px,11vw,52px);font-weight:900;line-height:1;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--soft);border-radius:16px;padding:14px;text-align:center}.mini b{display:block;font-size:26px;font-weight:900;color:var(--brand)}
+.nab{border:2px solid var(--amb);background:#FFF8EC}
+.nab ul{padding-left:20px;margin:0 0 16px}.nab li{margin-bottom:6px}
+.cena{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.cena b{font-size:34px;font-weight:900}.cena s{color:var(--mut)}
+.pozn{font-size:13px;color:var(--mut);margin-top:10px}
+.mail{display:flex;gap:8px;margin-top:8px}.mail input{flex:1;font:inherit;border:2px solid var(--line);border-radius:14px;padding:12px}.mail button{width:auto}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const CSU_ROK = 40071; // ČSÚ, Statistika rodinných účtů 2025: potraviny a nealko nápoje na osobu a rok
+const CSU = CSU_ROK / 12;
+const KEY = "domacikasa30v2";
+const PLAN_URL = "../app/";       // TODO: odkaz na pokladnu (Stripe/GoPay), po zaplacení přesměrovat do aplikace
+const FORM_URL = "";               // TODO: napojit e-mail (Ecomail/MailerLite); prázdné = ukázka bez odesílání
+const CILE = ["Dovolená", "Rezerva", "Splatit dluh", "Auto", "Bydlení", "Vánoce a dárky", "Mít klid"];
+const P0 = { dosp: 2, deti: 0, cil: "", cilKc: "", sub: {}, cisel: 1, mobil: "", net: "", banka: "", bankaKc: "", jidlo: "", venku: "", kavaX: 0, kavaKc: "", energie: "", vyuct: "", auto: "", benzin: "", mhd: "", poj: [], pojKc: "", splatky: "", kreditka: "" };
+
+let st = { krok: -1, p: JSON.parse(JSON.stringify(P0)), predpl: "" };
+const $ = id => document.getElementById(id);
+const kc = x => Math.round(+x || 0).toLocaleString("cs-CZ") + " Kč";
+const v = x => +x || 0;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const osob = () => v(st.p.dosp) + v(st.p.deti);
+
+const num = (k, lbl, chips, pozn) => `<div class="pole"><label for="f_${k}">${lbl}</label>
+<div class="vstup"><input id="f_${k}" data-k="${k}" type="number" inputmode="numeric" min="0" placeholder="0" value="${esc(k === "predpl" ? st.predpl : st.p[k])}"><span>Kč / měsíc</span></div>
+${chips ? `<div class="chips">${chips.map(c => `<button class="chip" data-set="${k}" data-v="${c}">${c === 0 ? "nic" : c.toLocaleString("cs-CZ")}</button>`).join("")}</div>` : ""}
+${pozn ? `<div class="mut">${pozn}</div>` : ""}</div>`;
+const step = (k, lbl, min, max) => `<div class="st"><span>${lbl}</span><div class="stc"><button data-st="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="Méně">−</button><b>${st.p[k]}</b><button data-st="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="Víc">+</button></div></div>`;
+
+const cmp = () => {
+  const j = v(st.p.jidlo), pr = CSU * osob();
+  if (!j) return `Průměr ČR pro ${osob()} ${osob() === 1 ? "osobu" : osob() < 5 ? "osoby" : "osob"}: <b>${kc(pr)}</b> měsíčně.`;
+  const r = j - pr;
+  return Math.abs(r) < 150 ? `Jste přesně na průměru ČR (${kc(pr)}).` :
+    r > 0 ? `To je o <b>${kc(r)}</b> víc než průměr ČR pro vaši domácnost (${kc(pr)}).` : `To je o ${kc(-r)} méně než průměr ČR (${kc(pr)}). Dobrá práce.`;
+};
+
+const KROKY = [
+  () => `<div class="kick">1 / 7</div><h2>Kolik vás doma je?</h2>${step("dosp", "Dospělí", 1, 6)}${step("deti", "Děti", 0, 8)}`,
+  () => `<div class="kick">2 / 7</div><h2>Na co byste chtěli peníze navíc?</h2>
+<div class="chips">${CILE.map(c => `<button class="chip" data-one="cil" data-v="${c}" aria-pressed="${st.p.cil === c}">${c}</button>`).join("")}</div>
+<div class="pole" style="margin-top:14px"><label for="f_cilKc">Kolik to stojí? <span class="mut">(nepovinné)</span></label><div class="vstup"><input id="f_cilKc" data-k="cilKc" type="number" inputmode="numeric" placeholder="např. 40 000" value="${esc(st.p.cilKc)}"><span>Kč</span></div></div>`,
+  () => `<div class="kick">3 / 7</div><h2>Kolik měsíčně utratíte za nákupy jídla?</h2><p class="mut">Supermarkety, pekárna, trhy. Stačí odhad – nebo se podívejte do bankovnictví.</p>
+${num("jidlo", "Nákupy jídla", null)}<div class="cmp" id="cmp">${cmp()}</div>`,
+  () => `<div class="kick">4 / 7</div><h2>A jídlo mimo domov?</h2>${num("venku", "Restaurace a dovoz jídla", [0, 500, 1500, 3000, 5000])}
+<div class="pole"><label>Káva nebo svačina s sebou – kolikrát týdně?</label><div class="chips">${[0, 2, 5, 10].map(x => `<button class="chip" data-one="kavaX" data-v="${x}" aria-pressed="${v(st.p.kavaX) === x}">${x === 0 ? "vůbec" : x === 10 ? "10× a víc" : x + "×"}</button>`).join("")}</div></div>`,
+  () => `<div class="kick">5 / 7</div><h2>Pravidelné platby</h2>${num("predpl", "Předplatné celkem (streamování, hudba, aplikace, posilovna…)", [0, 300, 800, 1500])}
+${num("mobil", "Mobilní tarify celkem", [300, 600, 1000, 1500])}${num("net", "Internet a televize", [0, 400, 700, 1000])}`,
+  () => `<div class="kick">6 / 7</div><h2>Banka, pojištění, energie</h2>${num("bankaKc", "Poplatky bance", [0, 50, 150, 300])}
+${num("pojKc", "Pojištění celkem (auto, domácnost, životní…)", [0, 500, 1500, 3000], "Roční platby vydělte 12.")}${num("energie", "Zálohy na elektřinu a plyn", [1500, 3000, 4500, 6000])}`,
+  () => `<div class="kick">7 / 7</div><h2>Doprava a splátky</h2>${num("benzin", "Benzín / nafta, nebo MHD", [0, 1000, 3000, 5000])}${num("splatky", "Splátky a kreditní karty", [0, 2000, 5000, 10000])}`,
+];
+
+function uloz() {
+  try {
+    const p = Object.assign(JSON.parse(JSON.stringify(P0)), st.p);
+    if (v(st.predpl)) p.sub = { "Jiné": v(st.predpl) };
+    p.kavaKc = v(p.kavaX) ? 65 : "";   // odhad ceny kávy/svačiny; v aplikaci si ho člověk upraví
+    if (v(p.benzin)) p.auto = "Máme auto";
+    const prev = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!prev || !prev.zacal) localStorage.setItem(KEY, JSON.stringify(Object.assign(prev || {}, { p, ob: 0, z_kvizu: true })));
+  } catch (e) {}
+}
+
+function polozky() {
+  const p = st.p, kava = v(p.kavaX) * 65 * 4.33;
+  return [["Nákupy jídla", v(p.jidlo), "a"], ["Restaurace a dovoz", v(p.venku), "a"], ["Káva a svačiny s sebou (odhad 65 Kč)", kava, "a"],
+    ["Energie (zálohy)", v(p.energie)], ["Předplatné", v(st.predpl)], ["Mobil", v(p.mobil)], ["Internet a TV", v(p.net)],
+    ["Bankovní poplatky", v(p.bankaKc)], ["Pojištění", v(p.pojKc)], ["Doprava", v(p.benzin)], ["Splátky", v(p.splatky)]]
+    .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+}
+
+function vysledek() {
+  uloz();
+  const pol = polozky(), celk = pol.reduce((s, x) => s + x[1], 0), mx = pol[0] ? pol[0][1] : 1;
+  const p = st.p, pr = CSU * osob(), nad = v(p.jidlo) - pr;
+  const rychle = v(st.predpl) + v(p.mobil) + v(p.net) + v(p.bankaKc);
+  const cil = v(p.cilKc);
+  $("app").innerHTML = `<div class="top">${JAR}Domácí kasa</div>
+<div class="hero"><div class="kick">VÁŠ RENTGEN</div><h1 style="margin-bottom:6px">${kc(celk)}<span style="font-size:.45em;font-weight:700;opacity:.85"> měsíčně</span></h1>
+<p>odchází položkami, které jste vyplnili – ročně <b>${kc(celk * 12)}</b>. Nájem a hypotéku nepočítáme.</p></div>
+<div class="card"><h2>Kam vám peníze tečou</h2>${pol.map(([t, x, c]) => `<div class="bar"><span>${t}</span><b>${kc(x)}</b><i class="${c || ""}" style="width:${Math.max(3, x / mx * 100)}%"></i></div>`).join("") || `<p class="mut">Nevyplnili jste žádnou částku.</p>`}
+<div class="mut">Žlutě: jídlo. Tady bývá nejvíc prostoru pro změnu.</div></div>
+${v(p.jidlo) ? `<div class="card"><h2>Jídlo proti průměru ČR</h2>
+<div class="bar"><span>Vy</span><b>${kc(p.jidlo)}</b><i style="width:${Math.min(100, v(p.jidlo) / Math.max(v(p.jidlo), pr) * 100)}%"></i></div>
+<div class="bar"><span>Průměr pro ${osob()} ${osob() === 1 ? "osobu" : osob() < 5 ? "osoby" : "osob"}</span><b>${kc(pr)}</b><i class="g" style="width:${pr / Math.max(v(p.jidlo), pr) * 100}%"></i></div>
+<p>${nad > 150 ? `Za nákupy jídla dáváte o <b>${kc(nad)}</b> měsíčně víc než průměrná domácnost vaší velikosti.` : `Za nákupy jídla jste na průměru nebo pod ním. Hledejte spíš jinde.`}</p>
+<div class="pozn">ČSÚ, Statistika rodinných účtů 2025: 40 071 Kč na osobu za rok. Průměr nezohledňuje věk – u malých dětí bývá skutečnost nižší.</div></div>` : ""}
+<div class="grid" style="margin-bottom:14px"><div class="mini"><b>${kc(rychle)}</b>měsíčně v platbách, které jde změnit jedním telefonátem</div>
+<div class="mini"><b>${kc(v(p.venku) + v(p.kavaX) * 65 * 4.33)}</b>měsíčně za jídlo a kávu mimo domov</div></div>
+${cil ? `<div class="card"><h2>${esc(p.cil || "Váš cíl")} za ${kc(cil)}</h2><div class="grid" style="grid-template-columns:repeat(3,1fr);font-size:14px">${[1000, 2000, 3000].map(k => `<div class="mini"><b style="font-size:22px">${Math.ceil(cil / k)} měs.</b>když najdete ${kc(k)} měsíčně</div>`).join("")}</div></div>` : ""}
+<div class="card nab"><div class="kick">DALŠÍ KROK</div><h2>Osobní plán s vašimi čísly</h2>
+<ul><li><b>Osobní plán (PDF)</b> – váš rentgen, kroky od nejsnazšího, věty do telefonu pro operátora a banku a za kolik měsíců budete u cíle.</li>
+<li><b>Aplikace na jeden večer</b> – pár kroků s vašimi čísly: co zrušit, komu zavolat a co říct. Úspory se sečtou samy. Vaše odpovědi už v ní jsou.</li>
+<li><b>Úsporná kuchyně</b> – jídelníček na měsíc pro 4 osoby s nákupními seznamy.</li></ul>
+<div class="cena"><b>399 Kč</b><span class="mut">jednorázově</span></div>
+<a class="btn hl" href="${PLAN_URL}">Chci svůj plán</a>
+<div class="pozn">Garance: když za 60 dní nenajdete aspoň 1 000 Kč měsíčně, vrátíme vám peníze.</div></div>
+<div class="card"><h2>Poslat rentgen e-mailem</h2><p class="mut">Pošleme vám výsledek a 3 tipy, kde začít. Žádný spam, odhlásíte se jedním klikem.</p>
+<form class="mail" id="mail"><input type="email" required placeholder="vas@email.cz" aria-label="E-mail"><button class="go" type="submit">Poslat</button></form><div id="mailmsg" class="pozn"></div></div>
+<button class="zpet" id="znovu">Upravit odpovědi</button>
+<div class="pozn" style="text-align:center">Odpovědi zůstávají jen ve vašem prohlížeči. Nejde o finanční poradenství.</div>`;
+  $("znovu").onclick = () => { st.krok = 0; kresli(); };
+  $("mail").onsubmit = e => {
+    e.preventDefault();
+    if (!FORM_URL) { $("mailmsg").textContent = "Ukázka: e-mail zatím není napojený, nic se neodeslalo."; return; }
+    fetch(FORM_URL, { method: "POST", body: new FormData(e.target) }).then(() => $("mailmsg").textContent = "Odesláno. Mrkněte do schránky.")
+      .catch(() => $("mailmsg").textContent = "Nepovedlo se odeslat, zkuste to prosím znovu.");
+  };
+  scrollTo(0, 0);
+}
+
+const JAR = `<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="36" y="8" width="48" height="15" rx="5" fill="#E3A857"/><rect x="30" y="20" width="60" height="12" rx="4" fill="#B87C2E"/><rect x="16" y="30" width="88" height="112" rx="24" fill="#F3C77E" stroke="#1F4E4A" stroke-width="6"/></svg>`;
+
+function kresli() {
+  if (st.krok < 0) {
+    $("app").innerHTML = `<div class="top">${JAR}Domácí kasa</div>
+<div class="hero"><div class="kick">ZDARMA · 2 MINUTY</div><h1>Kam vám mizí peníze?</h1>
+<p class="lead">7 krátkých otázek a uvidíte svůj rentgen:</p>
+<ul><li>kam měsíčně odchází nejvíc,</li><li>jak jste na tom s jídlem proti průměru ČR,</li><li>za jak dlouho budete u svého cíle.</li></ul>
+<button class="hl" id="start">Začít rentgen</button></div>
+<p class="mut" style="text-align:center">Bez registrace. Odpovědi zůstávají jen ve vašem prohlížeči.</p>`;
+    $("start").onclick = () => { st.krok = 0; kresli(); };
+    return;
+  }
+  if (st.krok >= KROKY.length) return vysledek();
+  $("app").innerHTML = `<div class="top">${JAR}Domácí kasa</div><div class="prog"><i style="width:${(st.krok + 1) / KROKY.length * 100}%"></i></div>
+<div class="card">${KROKY[st.krok]()}</div><button class="go" id="dal">${st.krok === KROKY.length - 1 ? "Ukázat můj rentgen" : "Dál"}</button><button class="zpet" id="zpet">Zpět</button>`;
+  const el = $("app");
+  el.querySelectorAll("input[data-k]").forEach(i => i.oninput = () => {
+    const k = i.dataset.k, val = i.value === "" ? "" : +i.value;
+    if (k === "predpl") st.predpl = val; else st.p[k] = val;
+    const c = $("cmp"); if (c) c.innerHTML = cmp();
+  });
+  el.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const k = b.dataset.set; if (k === "predpl") st.predpl = +b.dataset.v; else st.p[k] = +b.dataset.v; kresli(); });
+  el.querySelectorAll("[data-one]").forEach(b => b.onclick = () => { const k = b.dataset.one; st.p[k] = k === "kavaX" ? +b.dataset.v : b.dataset.v; kresli(); });
+  el.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { const k = b.dataset.st; st.p[k] = Math.min(+b.dataset.max, Math.max(+b.dataset.min, v(st.p[k]) + +b.dataset.d)); kresli(); });
+  $("dal").onclick = () => { st.krok++; kresli(); scrollTo(0, 0); };
+  $("zpet").onclick = () => { st.krok--; kresli(); };
+}
+kresli();
+</script>
+</body>
+</html>
