@@ -11,7 +11,7 @@
    IDEA: domácí kasička – skleněná sklenice, která se plní tím, co najdete
    PICTURE: sklenice s mincemi v hlavičce + „rentgen“ výdajů jako pruhy seřazené od největšího
    COLOUR+TYPE: tmavě tyrkysová značky, mentolové pozadí, jantar = peníze; Nunito Sans
-   LAYOUT: mobil, jedna otázka na obrazovku; po rentgenu seznam kroků na jeden večer, spodní lišta Kroky / Jídlo / Přehled */
+   LAYOUT: mobil, jedna otázka na obrazovku; po rentgenu seznam kroků na jeden večer, spodní lišta Kroky / Přehled. Aplikace = jen peníze; jídelníček a trénink jsou samostatná PDF balíčku */
 :root{color-scheme:light dark;--bg:light-dark(#EEF6F3,#0D1918);--card:light-dark(#fff,#15262A);--ink:light-dark(#13302C,#E6F2EF);--mut:light-dark(#5A706C,#9DB5B0);--brand:light-dark(#1F4E4A,#11302E);--brand2:light-dark(#2A6B64,#1A4441);--acc:#2E8B7A;--amb:#E3A857;--amb2:light-dark(#9A5F12,#F0C27E);--line:light-dark(#D5E6E1,#263F3C);--soft:light-dark(#E4F1EE,#1B3331);--red:light-dark(#B4462F,#F08A72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -151,7 +151,6 @@ summary .n{flex:1;font-weight:700;line-height:1.25}summary .m{font-size:13px;col
 </main>
 <nav aria-label="Hlavní">
   <button data-tab="Dnes" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kroky</button>
-  <button data-tab="Jidlo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Jídlo</button>
   <button data-tab="Prehled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="14" r="2.5"/><circle cx="12" cy="14" r="2.5"/><path d="M4 20h16"/></svg>Přehled</button>
 </nav>
 <script>
@@ -301,7 +300,7 @@ function plan() {
     us: d => subs.filter(s => (d.z || {})[s]).reduce((a, s) => a + n(p.sub[s]), 0) });
   else w1.push({ id: "predpl", kc: 0, t: "Zapomenutá předplatné", v: () => "Ve výpisu z banky hledejte platby, které se opakují každý měsíc – aplikace, cloud, kluby.", k: ["Otevřete výpis za 3 měsíce.", "Hledejte stejné částky ve stejný den.", "Co nepoužíváte, zrušte."], ui: usetriPole(), us: prosteU });
   if (n(p.mobil)) { const c = Math.max(1, n(p.cisel)); w1.push({ id: "mobil", kc: n(p.mobil), t: "Mobilní tarif", v: () => `Za ${c} ${pl(c, "číslo", "čísla", "čísel")} platíte ${kc(n(p.mobil))} měsíčně, tedy ${kc(n(p.mobil) / c)} za číslo. Zavolejte operátorovi.`,
-    k: ["Na faktuře zjistěte, kolik dat opravdu spotřebujete.", "Na webu dvou jiných operátorů najděte tarif se stejnými daty.", "Zavolejte a řekněte větu níže. Nabídka konkurence je váš argument."],
+    k: ["Na faktuře zjistěte, kolik dat opravdu spotřebujete.", "Na webu dvou jiných operátorů najděte tarif se stejnými daty.", "Zavolejte a řekněte větu z rámečku. Nabídka konkurence je váš argument."],
     ui: d => skript(`„Dobrý den, platím u vás ${kc(n(p.mobil))} měsíčně a u konkurence mám nabídku levněji. Zvažuji odchod – co mi můžete nabídnout?“`) + num("nove", "Kolik budete platit po změně?", "Kč/měs.", "Nechte prázdné, dokud nevíte.", d),
     us: d => d.nove === "" || d.nove === undefined ? 0 : Math.max(0, n(p.mobil) - n(d.nove)) }); }
   if (n(p.net)) w1.push({ id: "net", kc: n(p.net), t: "Internet a televize", v: () => `Doma platíte ${kc(n(p.net))} měsíčně – ${kc(n(p.net) * 12)} ročně. Sledujete všechny kanály, které platíte?`,
@@ -326,8 +325,8 @@ function plan() {
   const akce = [...w1];
   akce.push({ id: "jidelnicek", min: 15, kc: n(p.jidlo), t: "Jídlo podle jídelníčku",
     v: () => tyd ? `Nákupy jídla vás stojí ${kc(n(p.jidlo))} měsíčně, tedy asi ${kc(tyd)} týdně. S jídelníčkem a nákupním seznamem nekupujete nic navíc. Kolik chcete nově dávat za týdenní nákup?` : "Napište, kolik měsíčně dáváte za nákupy jídla – stačí odhad z bankovnictví. Pak si stanovte týdenní částku.",
-    k: ["Na kartě Jídlo si vyberte týden – 7 večeří i s nákupním seznamem." + (o !== 4 ? ` Recepty jsou pro 4, vás je ${o}.` : ""), "Nakupujte jednou týdně, podle seznamu a najedení.", "Až nakoupíte, opravte částku podle účtenky."],
-    ui: d => (tyd ? cmpHtml() : num("jidlo", "Nákupy jídla za měsíc", "Kč")) + `<button class="vedl" data-go="Jidlo" style="margin-bottom:14px">Otevřít jídelníček</button>` + (tyd ? num("cena", "Týdenní nákup nově", "Kč", `Teď asi ${kc(tyd)}. Úsporu přepočítáme na měsíc (× 4,33).`, d) : ""),
+    k: ["Otevřete Úsporný jídelníček (PDF z balíčku) a vyberte týden – 7 večeří i s nákupním seznamem." + (o !== 4 ? ` Recepty jsou pro 4, vás je ${o}.` : ""), "Nakupujte jednou týdně, podle seznamu a najedení.", "Až nakoupíte, opravte částku podle účtenky."],
+    ui: d => (tyd ? cmpHtml() : num("jidlo", "Nákupy jídla za měsíc", "Kč")) + `<div class="pozn" style="margin:-4px 0 14px">Večeře a nákupní seznamy najdete v PDF <b>Úsporný jídelníček</b> z balíčku.</div>` + (tyd ? num("cena", "Týdenní nákup nově", "Kč", `Teď asi ${kc(tyd)}. Úsporu přepočítáme na měsíc (× 4,33).`, d) : ""),
     us: d => tyd && n(d.cena) ? Math.max(0, (tyd - n(d.cena)) * TYD) : 0 });
   if (n(p.venku)) akce.push({ id: "venku", min: 5, kc: n(p.venku), t: "Restaurace a dovoz", v: () => `Jídlo venku a dovoz vás stojí ${kc(n(p.venku))} měsíčně${(() => { const r = tyd ? n(p.venku) / tyd : 0; return r < 0.75 ? "" : r < 1.5 ? " – skoro jako celý týden vašich nákupů" : ` – jako ${Math.round(r)} ${pl(Math.round(r), "týden", "týdny", "týdnů")} vašich nákupů`; })()}. Kolik na to chcete dávat?`,
     k: ["Vypněte si upozornění z aplikací na rozvoz.", "Domluvte se: objednáváme nejvýš jednou týdně.", "Na „líné“ dny mějte v mrazáku porci navíc – uvařte dvojitou dávku."],
